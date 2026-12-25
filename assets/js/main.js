@@ -599,6 +599,18 @@
       });
     });
 
+    // Click left half -> previous slide, right half -> next slide (no visible icons)
+    heroSlider.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, .hero-underlay-content, .hero-slider-controls")) return;
+      const rect = heroSlider.getBoundingClientRect();
+      if (e.clientX < rect.left + rect.width / 2) {
+        goToSlide(current - 1);
+      } else {
+        goToSlide(current + 1);
+      }
+      startAuto();
+    });
+
     heroSlider.addEventListener("mouseenter", stopAuto);
     heroSlider.addEventListener("mouseleave", startAuto);
 
