@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Print Today | Corrugated Boxes, Printed Cartons &amp; Custom Packaging</title>
+  <meta name="description" content="Explore custom corrugated boxes, printed folding cartons, and rigid luxury packaging with interactive 3D inspection and Closed/Open/Detail views.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-wordmark">Print Today</span>
+        <span class="site-logo-divider" aria-hidden="true"></span>
+        <span class="site-logo-tagline">Bespoke Packaging<br>&amp; Print</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html" aria-current="page">Products</a></li>
+            <li><a href="our-work.html">Our Work</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <a class="btn btn--primary header-cta" href="contact.html#quote-form">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Introduction (Short headline, supporting sentence and one packaging photograph) -->
+    <section class="hero">
+      <div class="container split-grid">
+        <div>
+          <span class="eyebrow">Packaging Catalogue</span>
+          <h1 class="hero-title">Find the right home for your product.</h1>
+          <p class="hero-subtitle">
+            Explore packaging by structure, purpose and finish. Inspect every box Closed, Open, or in Detail—and rotate any structure in 3D before requesting a sample.
+          </p>
+        </div>
+
+        <figure class="media-frame">
+          <img src="assets/images/packaging-collection.jpg" alt="Corrugated mailer box, printed folding carton, and custom rigid drawer box" width="1280" height="800" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Category filters + 3. Product grid (3 cols desktop, 2 tablet, 1 mobile) -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter products by category" data-filter-group="[data-product-card]">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Products</button>
+          <button class="filter-btn" type="button" data-filter="corrugated" aria-pressed="false" id="corrugated">Corrugated Boxes</button>
+          <button class="filter-btn" type="button" data-filter="cartons" aria-pressed="false" id="cartons">Printed Cartons</button>
+          <button class="filter-btn" type="button" data-filter="custom" aria-pressed="false" id="custom">Custom Packaging</button>
+        </div>
+
+        <div class="cards-grid-3">
+          <!-- Product 1 -->
+          <article class="card" data-product-card data-category="corrugated" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/packaging-collection.jpg" alt="Custom Printed Mailer Box" width="900" height="560">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Corrugated Boxes</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Custom Printed Mailer Box">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/packaging-collection.jpg" data-view-text="Closed: Self-locking front tuck tabs with scuff-resistant outer print." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/hero-packaging.jpg" data-view-text="Open: Full interior brand print reveal with dust-flap lock." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Detail: 1.5mm E-flute kraft edge with matte soy ink." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Custom Printed Mailer Box</h2>
+              <p class="card-text">A branded opening experience for online orders.</p>
+              <p class="field-hint" data-view-caption>Closed: Self-locking front tuck tabs with scuff-resistant outer print.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Custom Printed Mailer Box"
+                  data-product-desc="Self-locking E-flute corrugated mailer engineered for D2C shipping with inside-and-outside print."
+                  data-product-specs="Board: 3-Ply E-Flute Kraft / White | MOQ: 100 units | Finish: Matte Aqueous or Lamination"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="card" data-product-card data-category="corrugated" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/workshop-press.jpg" alt="Heavy-Duty Shipping Carton" width="900" height="560" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Corrugated Boxes</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Heavy-Duty Shipping Carton">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/workshop-press.jpg" data-view-text="Closed: High-ECT 5-ply master carton built for stacking." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/packaging-collection.jpg" data-view-text="Open: Optional corrugated dividers for multi-bottle protection." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Detail: Reinforced flute wall with crisp flexo/offset branding." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Heavy-Duty Transit Carton</h2>
+              <p class="card-text">High-compression 3-ply &amp; 5-ply export cartons built for fragile goods.</p>
+              <p class="field-hint" data-view-caption>Closed: High-ECT 5-ply master carton built for stacking.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Heavy-Duty Transit Carton"
+                  data-product-desc="Export-grade slotted corrugated carton with custom partition inserts for jars, electronics, and wholesale."
+                  data-product-specs="Board: 5-Ply B+C Flute | Burst: 18–24 kg/cm2 | MOQ: 200 units"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="card" data-product-card data-category="cartons" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/hero-packaging.jpg" alt="Reverse Tuck Folding Carton" width="900" height="560" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Printed Cartons</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Reverse Tuck Folding Carton">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/hero-packaging.jpg" data-view-text="Closed: Precision-creased retail carton with soft-touch matte coat." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/packaging-collection.jpg" data-view-text="Open: Smooth thumb-notch opening and friction-lock tuck flap." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Detail: 350 GSM virgin board with raised Spot UV typography." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Reverse Tuck Folding Carton</h2>
+              <p class="card-text">Crisp shelf-ready cartons for skincare, wellness, and FMCG.</p>
+              <p class="field-hint" data-view-caption>Closed: Precision-creased retail carton with soft-touch matte coat.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Reverse Tuck Folding Carton"
+                  data-product-desc="4-colour offset printed folding carton on 350 GSM FBB/SBS board with optional foil and embossing."
+                  data-product-specs="Board: 300–400 GSM SBS / FBB | MOQ: 250 units | Finish: Matte, Velvet, Spot UV"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="card" data-product-card data-category="cartons" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/finishing-detail.jpg" alt="Printed Sleeve &amp; Tray Carton" width="900" height="560" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Printed Cartons</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Printed Sleeve &amp; Tray">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Closed: Snug wrap-around belly band or full printed outer sleeve." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/hero-packaging.jpg" data-view-text="Open: Smooth sliding inner tray revealing compartmentalized goods." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/packaging-collection.jpg" data-view-text="Detail: Blind debossed crest on textured 350 GSM cream stock." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Printed Sleeve &amp; Drawer Tray</h2>
+              <p class="card-text">Elegant slide-open presentation for confections, tea, and gifts.</p>
+              <p class="field-hint" data-view-caption>Closed: Snug wrap-around belly band or full printed outer sleeve.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Printed Sleeve &amp; Drawer Tray"
+                  data-product-desc="Two-piece folding tray and outer sleeve engineered for effortless slide tolerance."
+                  data-product-specs="Board: 350 GSM Food-Grade Ivory | MOQ: 250 units | Finish: Foil &amp; Deboss"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="card" data-product-card data-category="custom" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/hero-packaging.jpg" alt="Magnetic Closure Rigid Box" width="900" height="560" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Custom Packaging</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Magnetic Closure Rigid Box">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/hero-packaging.jpg" data-view-text="Closed: Concealed neodymium magnets with sharp wrapped edges." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Open: Custom die-cut EVA or folded paperboard insert." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/workshop-press.jpg" data-view-text="Detail: 1400 GSM greyboard core wrapped in textured paper." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Magnetic Closure Rigid Box</h2>
+              <p class="card-text">Luxury keepsake presentation with concealed magnetic snap.</p>
+              <p class="field-hint" data-view-caption>Closed: Concealed neodymium magnets with sharp wrapped edges.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Magnetic Closure Rigid Box"
+                  data-product-desc="Hand-finished rigid presentation box over 1400 GSM greyboard with custom insert cavity."
+                  data-product-specs="Core: 1200–1600 GSM Kappa | MOQ: 100 units | Finish: Foil, Emboss, Velvet"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="card" data-product-card data-category="custom" data-card-views>
+            <div class="card-media">
+              <img src="assets/images/finishing-detail.jpg" alt="Two-Piece Shoulder Rigid Box" width="900" height="560" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="card-tag">Custom Packaging</span>
+                <div class="view-switcher" role="group" aria-label="Inspect Two-Piece Shoulder Rigid Box">
+                  <button type="button" data-view-btn="closed" data-view-src="assets/images/finishing-detail.jpg" data-view-text="Closed: Precision slow-drop lid with exposed contrast neck." aria-pressed="true">Closed</button>
+                  <button type="button" data-view-btn="open" data-view-src="assets/images/packaging-collection.jpg" data-view-text="Open: Lifted lid reveals velvet-lined or paperboard cradle." aria-pressed="false">Open</button>
+                  <button type="button" data-view-btn="detail" data-view-src="assets/images/hero-packaging.jpg" data-view-text="Detail: 90-degree V-grooved corners with metallic foil trim." aria-pressed="false">Detail</button>
+                </div>
+              </div>
+              <h2 class="card-title">Shoulder &amp; Neck Rigid Box</h2>
+              <p class="card-text">Architectural two-piece box for jewellery, fragrance, and gifting.</p>
+              <p class="field-hint" data-view-caption>Closed: Precision slow-drop lid with exposed contrast neck.</p>
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="link-arrow"
+                  style="background:none; border:0; padding:0; cursor:pointer;"
+                  data-open-3d
+                  data-product-title="Shoulder &amp; Neck Rigid Box"
+                  data-product-desc="Three-part rigid structure with contrasting inner shoulder and slow-release lid tolerance."
+                  data-product-specs="Core: 1400 GSM V-Grooved | MOQ: 100 units | Finish: Specialty Paper &amp; Foil"
+                >View Details &#8599;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Help section (“Unsure which box fits?” with Discuss Your Packaging button) -->
+    <section class="section section--board">
+      <div class="container split-grid">
+        <div>
+          <span class="eyebrow">Structural Guidance</span>
+          <h2 class="section-title">Unsure which box fits?</h2>
+          <p class="section-lead" style="margin-block:1rem 1.75rem;">
+            Tell us your product&rsquo;s weight, fragility, and whether it ships by courier or sits on a retail shelf. We&rsquo;ll recommend the right board and send a physical dummy.
+          </p>
+          <a class="btn btn--primary" href="contact.html#quote-form">Discuss Your Packaging</a>
+        </div>
+        <div class="spec-card" style="padding:2rem;">
+          <h3 style="margin-block-end:0.75rem;">What we check before quoting</h3>
+          <ul class="spec-list">
+            <li>Exact product L &times; W &times; H &amp; total weight</li>
+            <li>Courier transit vs. in-store retail handling</li>
+            <li>Insert requirement (pulp, corrugated, or foam)</li>
+            <li>Target unit budget &amp; launch timeline</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive 3D Product Modal -->
+  <dialog id="product-3d-dialog" class="product-dialog" aria-labelledby="dialog-product-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow" style="margin-block-end:0.35rem;">Interactive 3D Inspector</span>
+          <h2 id="dialog-product-title" data-dialog-title style="font-size:1.75rem;">Custom Printed Mailer Box</h2>
+        </div>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close 3D inspector">&times;</button>
+      </div>
+
+      <p data-dialog-desc style="color:var(--ink-secondary);"></p>
+      <p data-dialog-specs style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--accent-forest);"></p>
+
+      <div class="box-stage-wrap" data-box-viewer>
+        <div class="box-controls">
+          <div class="view-switcher" role="group" aria-label="Modal box view state">
+            <button type="button" data-box-state="closed" aria-pressed="true">Closed</button>
+            <button type="button" data-box-state="open" aria-pressed="false">Open</button>
+            <button type="button" data-box-state="detail" aria-pressed="false">Detail</button>
+          </div>
+          <div class="view-switcher" role="group" aria-label="Modal board finish">
+            <button type="button" data-box-finish="kraft" aria-pressed="true">Kraft</button>
+            <button type="button" data-box-finish="forest" aria-pressed="false">Forest</button>
+            <button type="button" data-box-finish="cream" aria-pressed="false">Cream</button>
+          </div>
+        </div>
+
+        <div class="box-viewport" data-box-viewport aria-label="Interactive 3D box preview">
+          <div class="box-3d" data-box-3d data-finish="kraft">
+            <div class="box-face box-face--front">Print Today</div>
+            <div class="box-face box-face--back">Chennai</div>
+            <div class="box-face box-face--left">Board</div>
+            <div class="box-face box-face--right">Finish</div>
+            <div class="box-face box-face--bottom">Base</div>
+            <div class="box-face box-face--inside">Inside Print</div>
+            <div class="box-lid">
+              <div class="box-lid-face">Print Today</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-controls">
+          <span class="box-hint"><strong style="color:var(--accent-forest);">360&deg; Live Preview</strong> &middot; Drag to rotate &middot; Zoom</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <button type="button" class="filter-btn" style="min-block-size:36px; padding:0.3rem 0.75rem;" data-box-autorotate aria-pressed="true">Auto-Rotate: On</button>
+            <button type="button" class="filter-btn" style="min-block-size:36px; padding:0.3rem 0.75rem;" data-box-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="filter-btn" style="min-block-size:36px; padding:0.3rem 0.75rem;" data-box-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="filter-btn" style="min-block-size:36px; padding:0.3rem 0.75rem;" data-box-reset>Reset</button>
+            <a class="btn btn--primary" style="min-block-size:36px; padding:0.3rem 1rem;" href="contact.html#quote-form">Quote This Box</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <h2>Your next packaging idea starts here.</h2>
+          <p>Tell us about your product. Let&rsquo;s create packaging around it.</p>
+        </div>
+        <a class="btn btn--brass" href="contact.html#quote-form">Discuss Your Packaging &#8599;</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Print Today</h3>
+          <p style="font-size:var(--text-sm); color:var(--ink-on-dark-muted); max-inline-size:28ch;">
+            Thoughtfully designed boxes and printed packaging for your business.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="our-work.html">Our Work</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Packaging</h3>
+          <ul class="footer-links">
+            <li><a href="products.html#corrugated">Corrugated Boxes</a></li>
+            <li><a href="products.html#cartons">Printed Cartons</a></li>
+            <li><a href="products.html#custom">Custom Packaging</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact &amp; Hours</h3>
+          <ul class="footer-links">
+            <li>+91 44 2815 4920</li>
+            <li><a href="mailto:hello@printtoday.in">hello@printtoday.in</a></li>
+            <li>42 Anna Salai, Guindy Industrial Estate, Chennai</li>
+            <li>Mon &ndash; Sat &middot; 9:30 AM &ndash; 7:00 PM</li>
+            <li style="padding-block-start:0.5rem;">
+              <a class="btn btn--outline-light" href="https://wa.me/914428154920" target="_blank" rel="noopener noreferrer">WhatsApp Us &#8599;</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Print Today. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="contact.html#privacy">Privacy Policy</a>
+          <a href="#top" data-back-to-top>Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
