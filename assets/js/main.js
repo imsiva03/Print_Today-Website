@@ -97,8 +97,8 @@
       const tick = () => {
         if (autoRotate && !dragging) {
           phase += 0.012;
-          rotY = (rotY + 0.38) % 360;
-          // Smoothly tilt to show top, bottom, and casually return to sides in a continuous loop
+          rotY += 0.38;
+          // Smoothly tilt to show top, bottom, and sides in an infinite seamless loop
           rotX = -14 + Math.sin(phase) * 38;
           render();
         }
@@ -355,31 +355,104 @@
   });
 
   // ------------------------------------------------------------------------
-  // 8. Scroll-Driven Split-Door Reveal -> Hero Section -> Home Page
+  // 8. One-Time Scroll Lock & Auto-Open Veil -> Reveals Hero Section
   // ------------------------------------------------------------------------
   const heroTrack = document.getElementById("hero-reveal");
 
   if (heroTrack) {
-    const updateHeroScroll = () => {
-      const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
-      const rect = heroTrack.getBoundingClientRect();
-      const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
-      const progress = scrolled / scrollable;
+    let openedOnce = false;
+    let isLocking = false;
 
-      // Doors part from 0% to 105% in the first 75% of the sticky track
-      const doorProgress = Math.min(1, progress / 0.75);
-      const shift = doorProgress * 105;
-      const veilOpacity = Math.max(0, 1 - doorProgress * 1.8);
-      const heroOpacity = Math.min(1, Math.max(0, (doorProgress - 0.25) / 0.55));
-
-      heroTrack.style.setProperty("--pane-shift", `${shift.toFixed(1)}%`);
-      heroTrack.style.setProperty("--veil-opacity", veilOpacity.toFixed(3));
-      heroTrack.style.setProperty("--hero-reveal-opacity", heroOpacity.toFixed(3));
+    const unlockScroll = () => {
+      isLocking = false;
+      window.removeEventListener("wheel", blockScrollWhileOpening);
+      window.removeEventListener("touchmove", blockScrollWhileOpening);
+      window.removeEventListener("scroll", clampTopWhileOpening);
+      window.removeEventListener("keydown", blockKeysWhileOpening);
     };
 
-    updateHeroScroll();
-    window.addEventListener("scroll", updateHeroScroll, { passive: true });
-    window.addEventListener("resize", updateHeroScroll, { passive: true });
+    const blockScrollWhileOpening = (e) => {
+      if (isLocking) {
+        e.preventDefault();
+      }
+    };
+
+    const clampTopWhileOpening = () => {
+      if (isLocking && window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    const blockKeysWhileOpening = (e) => {
+      if (isLocking && ["ArrowDown", "PageDown", "Space", " "].includes(e.key)) {
+        e.preventDefault();
+      }
+    };
+
+    const openVeilOnce = () => {
+      if (openedOnce) return;
+      openedOnce = true;
+
+      window.removeEventListener("scroll", onFirstScroll);
+      window.removeEventListener("wheel", onFirstWheel);
+      window.removeEventListener("touchmove", onFirstTouch);
+      window.removeEventListener("keydown", onFirstKey);
+
+      const fromTop = window.scrollY < 120;
+      if (fromTop) {
+        isLocking = true;
+        window.scrollTo(0, 0);
+        window.addEventListener("wheel", blockScrollWhileOpening, { passive: false });
+        window.addEventListener("touchmove", blockScrollWhileOpening, { passive: false });
+        window.addEventListener("scroll", clampTopWhileOpening, { passive: true });
+        window.addEventListener("keydown", blockKeysWhileOpening);
+      }
+
+      heroTrack.classList.add("is-open");
+
+      if (fromTop) {
+        setTimeout(unlockScroll, 950);
+      }
+    };
+
+    const onFirstScroll = () => {
+      if (window.scrollY > 2) {
+        openVeilOnce();
+      }
+    };
+
+    const onFirstWheel = (e) => {
+      if (e.deltaY > 0) {
+        e.preventDefault();
+        openVeilOnce();
+      }
+    };
+
+    const onFirstTouch = () => {
+      openVeilOnce();
+    };
+
+    const onFirstKey = (e) => {
+      if (["ArrowDown", "PageDown", "Space", " "].includes(e.key)) {
+        e.preventDefault();
+        openVeilOnce();
+      }
+    };
+
+    window.addEventListener("scroll", onFirstScroll, { passive: true });
+    window.addEventListener("wheel", onFirstWheel, { passive: false });
+    window.addEventListener("touchmove", onFirstTouch, { passive: true });
+    window.addEventListener("keydown", onFirstKey);
+
+    const scrollHint = heroTrack.querySelector(".hero-scroll-hint");
+    if (scrollHint) {
+      scrollHint.addEventListener("click", (e) => {
+        if (!openedOnce) {
+          e.preventDefault();
+          openVeilOnce();
+        }
+      });
+    }
   }
 
   // ------------------------------------------------------------------------
@@ -421,4 +494,114 @@
       slides[index].classList.add("is-active");
     }, 3200);
   });
+
+  // ------------------------------------------------------------------------
+  // 11. Interactive Material & Finish Swatches
+  // ------------------------------------------------------------------------
+  const swatchDetail = document.getElementById("swatch-detail");
+  const specCards = document.querySelectorAll("[data-spec-card]");
+  document.querySelectorAll("[data-swatch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-swatch]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      if (swatchDetail) {
+        swatchDetail.textContent = btn.getAttribute("data-swatch");
+      }
+      const targetIdx = btn.getAttribute("data-swatch-target");
+      specCards.forEach((card) => {
+        card.classList.toggle("is-highlighted", card.getAttribute("data-spec-card") === targetIdx);
+      });
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // 12. Instant Price Estimator -> Auto-Fill Quote Form
+  // ------------------------------------------------------------------------
+  const estimator = document.querySelector("[data-estimator]");
+  if (estimator) {
+    const typeEl = document.getElementById("est-type");
+    const finishEl = document.getElementById("est-finish");
+    const qtyEl = document.getElementById("est-qty");
+    const qtyLabel = estimator.querySelector("[data-est-qty-label]");
+    const unitEl = estimator.querySelector("[data-est-unit]");
+    const totalEl = estimator.querySelector("[data-est-total]");
+    const applyBtn = estimator.querySelector("[data-est-apply]");
+
+    const updateEstimate = () => {
+      const base = Number(typeEl.selectedOptions[0].dataset.base);
+      const finish = Number(finishEl.value);
+      const qty = Number(qtyEl.value);
+      const discount = qty >= 2000 ? 0.82 : qty >= 1000 ? 0.9 : 1;
+      const unit = Math.round(base * finish * discount);
+      const total = unit * qty;
+      qtyLabel.textContent = qty.toLocaleString("en-IN");
+      unitEl.innerHTML = `&#8377;${unit} / unit`;
+      totalEl.innerHTML = `Total: &#8377;${total.toLocaleString("en-IN")} &middot; ${qty >= 2000 ? "10–12" : "7–9"} business days`;
+    };
+
+    [typeEl, finishEl, qtyEl].forEach((el) => el.addEventListener("input", updateEstimate));
+    updateEstimate();
+
+    if (applyBtn) {
+      applyBtn.addEventListener("click", () => {
+        const catField = document.getElementById("hq-category");
+        const qtyField = document.getElementById("hq-qty");
+        const notesField = document.getElementById("hq-notes");
+        if (catField) catField.value = typeEl.value;
+        if (qtyField) qtyField.value = qtyEl.value;
+        if (notesField) {
+          notesField.value = `Estimated ${typeEl.selectedOptions[0].text} with ${finishEl.selectedOptions[0].text} (${unitEl.textContent}).`;
+        }
+        document.getElementById("hq-name")?.focus();
+      });
+    }
+  }
+  // ------------------------------------------------------------------------
+  // 13. Hero Multi-Slide Auto-Moveable Carousel + 3 Hyphen Indicators
+  // ------------------------------------------------------------------------
+  const heroSlider = document.querySelector("[data-hero-slider]");
+  if (heroSlider) {
+    const slides = heroSlider.querySelectorAll(".hero-slide");
+    const dots = heroSlider.querySelectorAll("[data-hero-dot]");
+    let current = 0;
+    let timerId = null;
+
+    const goToSlide = (idx) => {
+      const next = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === next;
+        s.classList.toggle("is-active", active);
+        s.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach((d, i) => {
+        const active = i === next;
+        d.classList.toggle("is-active", active);
+        d.setAttribute("aria-pressed", String(active));
+      });
+      current = next;
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timerId = setInterval(() => goToSlide(current + 1), 3000);
+    };
+
+    const stopAuto = () => {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.getAttribute("data-hero-dot")));
+        startAuto();
+      });
+    });
+
+    heroSlider.addEventListener("mouseenter", stopAuto);
+    heroSlider.addEventListener("mouseleave", startAuto);
+
+    startAuto();
+  }
 })();

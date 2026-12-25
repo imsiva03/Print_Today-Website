@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -57,27 +57,89 @@
     <!-- Section 2: Scroll-Pinned Split-Door Intro -> Reveals Hero Section -> Home Page -->
     <section class="hero-scroll-track" id="hero-reveal" aria-label="Introduction and Hero">
       <div class="hero-sticky-stage">
-        <!-- Underlying Hero Section (revealed as split doors scroll open) -->
-        <div class="hero-underlay">
-          <div class="hero-bg-media" aria-hidden="true">
-            <img
-              src="assets/images/hero-packaging.jpg"
-              alt="Custom rigid magnetic box, kraft corrugated mailer, and embossed folding carton"
-              width="1280"
-              height="880"
-              fetchpriority="high"
-            >
+        <!-- Underlying Hero Section (3-Slide Auto Carousel revealed after split doors open) -->
+        <div class="hero-underlay" data-hero-slider>
+          <div class="hero-slides">
+            <!-- Slide 1 -->
+            <article class="hero-slide is-active" aria-hidden="false">
+              <div class="hero-bg-media" aria-hidden="true">
+                <img
+                  src="assets/images/hero-packaging.jpg"
+                  alt="Custom rigid magnetic box, kraft corrugated mailer, and embossed folding carton"
+                  width="1280"
+                  height="880"
+                  fetchpriority="high"
+                >
+              </div>
+              <div class="hero-underlay-scrim" aria-hidden="true"></div>
+              <div class="hero-underlay-content">
+                <span class="eyebrow" style="color:var(--accent-brass-light);">Chennai Packaging Studio &amp; Press</span>
+                <h2 class="hero-underlay-title">Packaging that protects.<br>Print that endures.</h2>
+                <p class="hero-subtitle">
+                  Corrugated mailers, printed folding cartons, and custom rigid boxes engineered in Chennai for brands that care about every detail.
+                </p>
+                <div class="hero-actions" style="justify-content:center;">
+                  <a class="btn btn--brass" href="products.html">Explore Collection &#8599;</a>
+                  <a class="btn btn--outline-light" href="#quote-section">Request Custom Quote</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="hero-slide" aria-hidden="true">
+              <div class="hero-bg-media" aria-hidden="true">
+                <img
+                  src="assets/images/hero-slide-2.jpg"
+                  alt="Open roasted umber luxury rigid presentation box with champagne-gold foil trim and tailored insert"
+                  width="1280"
+                  height="880"
+                >
+              </div>
+              <div class="hero-underlay-scrim" aria-hidden="true"></div>
+              <div class="hero-underlay-content">
+                <span class="eyebrow" style="color:var(--accent-brass-light);">Rigid Boxes &amp; Foil Craft</span>
+                <h2 class="hero-underlay-title">Unforgettable unboxing.<br>Built to be kept.</h2>
+                <p class="hero-subtitle">
+                  1400 GSM greyboard rigid boxes with crisp 90-degree corners, hot foil stamping, blind debossing, and tailored inner inserts.
+                </p>
+                <div class="hero-actions" style="justify-content:center;">
+                  <a class="btn btn--brass" href="products.html#custom">Explore Custom Boxes &#8599;</a>
+                  <a class="btn btn--outline-light" href="our-work.html">View Case Studies</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="hero-slide" aria-hidden="true">
+              <div class="hero-bg-media" aria-hidden="true">
+                <img
+                  src="assets/images/hero-slide-3.jpg"
+                  alt="Architectural white CAD dieline prototype beside a finished carton, brass ruler, and swatch fan"
+                  width="1280"
+                  height="880"
+                >
+              </div>
+              <div class="hero-underlay-scrim" aria-hidden="true"></div>
+              <div class="hero-underlay-content">
+                <span class="eyebrow" style="color:var(--accent-brass-light);">48-Hour White Dummies</span>
+                <h2 class="hero-underlay-title">From CAD dieline<br>to press-ready carton.</h2>
+                <p class="hero-subtitle">
+                  Test real board strength, fold tolerances, and Pantone ink accuracy inside our Guindy workshop before committing to bulk production.
+                </p>
+                <div class="hero-actions" style="justify-content:center;">
+                  <a class="btn btn--brass" href="about.html">See Our Workshop &#8599;</a>
+                  <a class="btn btn--outline-light" href="#quote-section">Start Your Brief</a>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="hero-underlay-scrim" aria-hidden="true"></div>
-          <div class="hero-underlay-content">
-            <span class="eyebrow" style="color:var(--accent-brass-light);">Chennai Packaging Studio &amp; Press</span>
-            <h2 class="hero-underlay-title">Packaging that protects.<br>Print that endures.</h2>
-            <p class="hero-subtitle">
-              Corrugated mailers, printed folding cartons, and custom rigid boxes engineered in Chennai for brands that care about every detail.
-            </p>
-            <div class="hero-actions" style="justify-content:center;">
-              <a class="btn btn--brass" href="products.html">Explore Collection &#8599;</a>
-              <a class="btn btn--outline-light" href="#quote-section">Request Custom Quote</a>
+
+          <!-- Hero Slider Indicators (3 Hyphens) -->
+          <div class="hero-slider-controls" aria-label="Hero slide controls">
+            <div class="hero-slide-dots" role="tablist" aria-label="Choose a hero slide">
+              <button type="button" class="hero-slide-dot is-active" data-hero-dot="0" aria-label="Slide 1" aria-pressed="true"></button>
+              <button type="button" class="hero-slide-dot" data-hero-dot="1" aria-label="Slide 2" aria-pressed="false"></button>
+              <button type="button" class="hero-slide-dot" data-hero-dot="2" aria-label="Slide 3" aria-pressed="false"></button>
             </div>
           </div>
         </div>
@@ -402,11 +464,34 @@
             <span class="eyebrow">Production Specifications</span>
             <h2 class="section-title">Sizes, materials, printing &amp; finishing options.</h2>
           </div>
-          <p class="section-lead">Every parameter calibrated in-house for structural strength and colour accuracy.</p>
+          <p class="section-lead" id="swatch-detail">Click any material swatch below to inspect GSM, durability, and best product fit.</p>
+        </div>
+
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" aria-pressed="true" data-swatch-target="0" data-swatch="3-Ply E-Flute Kraft (1.5mm): High crush resistance for D2C courier mailers. Best for coffee, apparel &amp; ceramics.">
+            <span class="swatch-chip" style="background:#c9a07a;"></span>
+            <h3 style="font-size:1.15rem;">E-Flute Natural Kraft</h3>
+            <p class="card-text">1.5mm corrugated &middot; Courier-ready</p>
+          </button>
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch-target="1" data-swatch="350 GSM Soft-Touch Ivory: Velvety matte lamination with crisp fold memory. Best for cosmetics &amp; confections.">
+            <span class="swatch-chip" style="background:#f7f3ed;"></span>
+            <h3 style="font-size:1.15rem;">Soft-Touch Ivory SBS</h3>
+            <p class="card-text">350 GSM &middot; Retail shelf cartons</p>
+          </button>
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch-target="2" data-swatch="Hot Foil Stamping: Metallic gold or copper leaf pressed with heated brass dies. Best for luxury gift boxes.">
+            <span class="swatch-chip" style="background:linear-gradient(135deg, #c9a07a, #f2d5a7, #a8794f);"></span>
+            <h3 style="font-size:1.15rem;">Hot Foil Stamping</h3>
+            <p class="card-text">Metallic finish &middot; High contrast</p>
+          </button>
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch-target="3" data-swatch="Roasted Umber 1400 GSM Rigid: Thick non-collapsible greyboard wrapped in dyed paper. Best for keepsake sets.">
+            <span class="swatch-chip" style="background:#3a2618;"></span>
+            <h3 style="font-size:1.15rem;">1400 GSM Rigid Wrap</h3>
+            <p class="card-text">Non-collapsible &middot; Luxury gifting</p>
+          </button>
         </div>
 
         <div class="specs-grid">
-          <div class="spec-card">
+          <div class="spec-card spec-card--kraft is-highlighted" data-spec-card="0">
             <h3>Custom Sizes</h3>
             <ul class="spec-list">
               <li>Bespoke L &times; W &times; H dielines from 40mm to 650mm</li>
@@ -416,7 +501,7 @@
             </ul>
           </div>
 
-          <div class="spec-card">
+          <div class="spec-card spec-card--ivory" data-spec-card="1">
             <h3>Board &amp; Materials</h3>
             <ul class="spec-list">
               <li>300–400 GSM SBS / FBB Virgin Art Board</li>
@@ -426,7 +511,7 @@
             </ul>
           </div>
 
-          <div class="spec-card">
+          <div class="spec-card spec-card--foil" data-spec-card="2">
             <h3>Printing</h3>
             <ul class="spec-list">
               <li>4-Colour CMYK Offset Lithography</li>
@@ -436,7 +521,7 @@
             </ul>
           </div>
 
-          <div class="spec-card">
+          <div class="spec-card spec-card--umber" data-spec-card="3">
             <h3>Finishing</h3>
             <ul class="spec-list">
               <li>Matte, Gloss &amp; Soft-Touch Velvet Lamination</li>
@@ -491,6 +576,39 @@
           <p class="section-lead" style="margin-block: 1rem 2rem;">
             Share your box style, approximate dimensions, and quantity. Our Chennai production team will reply with pricing, board recommendations, and sample lead times.
           </p>
+
+          <div class="estimator-card" data-estimator>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem;">
+              <span class="eyebrow" style="color:var(--accent-brass-light); margin:0;">Instant Price Estimator</span>
+              <strong style="font-size:1.5rem;" data-est-unit>&#8377;38 / unit</strong>
+            </div>
+            <div class="form-grid-2">
+              <div style="display:grid; gap:0.35rem;">
+                <label for="est-type">Box Structure</label>
+                <select id="est-type">
+                  <option value="corrugated" data-base="38">Corrugated Mailer</option>
+                  <option value="cartons" data-base="18">Printed Carton</option>
+                  <option value="custom" data-base="115">Magnetic Rigid Box</option>
+                </select>
+              </div>
+              <div style="display:grid; gap:0.35rem;">
+                <label for="est-finish">Finishing</label>
+                <select id="est-finish">
+                  <option value="1">Matte Aqueous</option>
+                  <option value="1.18">Velvet + Spot UV (+18%)</option>
+                  <option value="1.28">Gold Foil + Deboss (+28%)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; gap:0.35rem;">
+              <label for="est-qty">Quantity: <span data-est-qty-label>500</span> units</label>
+              <input id="est-qty" type="range" min="100" max="5000" step="100" value="500" style="accent-color:var(--accent-brass);">
+            </div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+              <span style="font-size:var(--text-sm); color:var(--ink-on-dark-muted);" data-est-total>Total: &#8377;19,000 &middot; 7–9 business days</span>
+              <button type="button" class="btn btn--brass" style="min-block-size:38px; padding:0.4rem 1rem;" data-est-apply>Apply to Quote &rarr;</button>
+            </div>
+          </div>
 
           <div class="spec-card" style="display:grid; gap:0.85rem;">
             <div>
@@ -619,6 +737,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=11" defer></script>
 </body>
 </html>

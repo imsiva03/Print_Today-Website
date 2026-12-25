@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Today — Enhancement Sample Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Subtle uncoated paper-grain texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: radial-gradient(#3a2618 0.6px, transparent 0.6px);
+      background-size: 6px 6px;
+    }
+
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .estimator-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch-btn {
+      text-align: left;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .swatch-btn:hover { transform: translateY(-2px); border-color: var(--accent-forest); }
+    .swatch-btn[aria-pressed="true"] {
+      border-color: var(--bg-dark);
+      box-shadow: 0 0 0 2px var(--accent-brass);
+    }
+
+    .swatch-chip {
+      display: inline-block;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border-radius: 50%;
+      margin-block-end: 0.75rem;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-wordmark">Print Today</span>
+        <span class="site-logo-divider" aria-hidden="true"></span>
+        <span class="site-logo-tagline">Enhancement<br>Sample</span>
+      </a>
+      <a class="btn btn--outline" href="index.html">&larr; Back to Main Site</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Interactive Box & Price Estimator -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sample Enhancement 01</span>
+            <h1 class="section-title">Interactive Box &amp; Price Estimator</h1>
+          </div>
+          <p class="section-lead">Select your box style, board, finish, and quantity for an instant estimate.</p>
+        </div>
+
+        <div class="estimator-grid">
+          <div class="quote-form">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="est-type">Box Structure</label>
+                <select id="est-type">
+                  <option value="mailer" data-base="38">Corrugated Mailer Box</option>
+                  <option value="carton" data-base="18">Printed Folding Carton</option>
+                  <option value="rigid" data-base="115">Magnetic Rigid Box</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="est-board">Board Stock</label>
+                <select id="est-board">
+                  <option value="1">Natural Kraft E-Flute (Included)</option>
+                  <option value="1.15">350 GSM Virgin Ivory (+15%)</option>
+                  <option value="1.3">1400 GSM Kappa Greyboard (+30%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="est-finish">Finishing</label>
+                <select id="est-finish">
+                  <option value="1">Standard Matte Aqueous</option>
+                  <option value="1.18">Soft-Touch Velvet + Spot UV (+18%)</option>
+                  <option value="1.28">Gold Foil + Blind Deboss (+28%)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="est-qty">Quantity: <strong id="est-qty-label">500</strong> units</label>
+                <input id="est-qty" type="range" min="100" max="5000" step="100" value="500" style="padding:0; border:0;">
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-card" style="background:var(--bg-dark); color:var(--ink-on-dark); padding:2rem;">
+            <span class="eyebrow" style="color:var(--accent-brass-light);">Instant Estimate</span>
+            <div style="font-size:2.5rem; font-weight:600; margin-block:0.5rem;" id="est-unit">&#8377;38 / unit</div>
+            <p style="color:var(--ink-on-dark-muted); margin-block-end:1.5rem;" id="est-total">Total: &#8377;19,000 &middot; Lead time: 7–9 business days</p>
+            <a class="btn btn--brass" href="contact.html#quote-form">Lock This Quote &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Material & Finish Swatch Explorer -->
+    <section class="section section--board">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sample Enhancement 02</span>
+            <h2 class="section-title">Interactive Material &amp; Finish Swatches</h2>
+          </div>
+          <p class="section-lead" id="swatch-detail">Click any swatch below to inspect GSM, durability, and best product fit.</p>
+        </div>
+
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" aria-pressed="true" data-swatch="3-Ply E-Flute Kraft (1.5mm): High crush resistance for D2C courier mailers. Best for coffee, apparel &amp; ceramics.">
+            <span class="swatch-chip" style="background:#c9a07a;"></span>
+            <h3 style="font-size:1.15rem;">E-Flute Natural Kraft</h3>
+            <p class="card-text">1.5mm corrugated &middot; Courier-ready</p>
+          </button>
+
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch="350 GSM Soft-Touch Ivory: Velvety matte lamination with crisp fold memory. Best for cosmetics &amp; confections.">
+            <span class="swatch-chip" style="background:#f7f3ed;"></span>
+            <h3 style="font-size:1.15rem;">Soft-Touch Ivory SBS</h3>
+            <p class="card-text">350 GSM &middot; Retail shelf cartons</p>
+          </button>
+
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch="Hot Foil Stamping: Metallic gold or copper leaf pressed with heated brass dies. Best for luxury gift boxes.">
+            <span class="swatch-chip" style="background:linear-gradient(135deg, #c9a07a, #f2d5a7, #a8794f);"></span>
+            <h3 style="font-size:1.15rem;">Hot Foil Stamping</h3>
+            <p class="card-text">Metallic finish &middot; High contrast</p>
+          </button>
+
+          <button type="button" class="swatch-btn" aria-pressed="false" data-swatch="Roasted Umber 1400 GSM Rigid: Thick non-collapsible greyboard wrapped in dyed paper. Best for keepsake sets.">
+            <span class="swatch-chip" style="background:#3a2618;"></span>
+            <h3 style="font-size:1.15rem;">1400 GSM Rigid Wrap</h3>
+            <p class="card-text">Non-collapsible &middot; Luxury gifting</p>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const typeEl = document.getElementById("est-type");
+    const boardEl = document.getElementById("est-board");
+    const finishEl = document.getElementById("est-finish");
+    const qtyEl = document.getElementById("est-qty");
+    const qtyLabel = document.getElementById("est-qty-label");
+    const unitEl = document.getElementById("est-unit");
+    const totalEl = document.getElementById("est-total");
+
+    function updateEstimate() {
+      const base = Number(typeEl.selectedOptions[0].dataset.base);
+      const board = Number(boardEl.value);
+      const finish = Number(finishEl.value);
+      const qty = Number(qtyEl.value);
+      const discount = qty >= 2000 ? 0.82 : qty >= 1000 ? 0.9 : 1;
+      const unit = Math.round(base * board * finish * discount);
+      const total = unit * qty;
+      qtyLabel.textContent = qty.toLocaleString("en-IN");
+      unitEl.innerHTML = `&#8377;${unit} / unit`;
+      totalEl.innerHTML = `Total: &#8377;${total.toLocaleString("en-IN")} &middot; Lead time: ${qty >= 2000 ? "10–12" : "7–9"} business days`;
+    }
+
+    [typeEl, boardEl, finishEl, qtyEl].forEach((el) => el.addEventListener("input", updateEstimate));
+    updateEstimate();
+
+    const swatchDetail = document.getElementById("swatch-detail");
+    document.querySelectorAll("[data-swatch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-swatch]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        swatchDetail.textContent = btn.dataset.swatch;
+      });
+    });
+  </script>
+</body>
+</html>
