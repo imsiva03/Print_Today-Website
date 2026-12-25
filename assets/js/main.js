@@ -456,13 +456,39 @@
   }
 
   // ------------------------------------------------------------------------
-  // 9. Whole-Site Scroll Reveal (IntersectionObserver)
+  // 9. Whole-Site Slow Staggered Scroll Reveal (IntersectionObserver)
   // ------------------------------------------------------------------------
   const revealTargets = document.querySelectorAll(
-    "main > section:not(.hero):not(.hero-scroll-track), .card, .spec-card, .fact-item, .site-footer .footer-cta, .site-footer .footer-grid"
+    [
+      "main > section:not(.hero):not(.hero-scroll-track) .section-header > *",
+      "main > section:not(.hero):not(.hero-scroll-track) .split-grid > *",
+      "main > section:not(.hero):not(.hero-scroll-track) .workshop-text-panel",
+      "main > section:not(.hero):not(.hero-scroll-track) .quote-layout > *",
+      "main > section:not(.hero):not(.hero-scroll-track) .fact-item",
+      "main > section:not(.hero):not(.hero-scroll-track) .logos-strip",
+      "main > section:not(.hero):not(.hero-scroll-track) .filter-bar",
+      "main > section:not(.hero):not(.hero-scroll-track) .swatch-btn",
+      "main > section:not(.hero):not(.hero-scroll-track) .card",
+      "main > section:not(.hero):not(.hero-scroll-track) .spec-card",
+      "main > section:not(.hero):not(.hero-scroll-track) .estimator-card",
+      "main > section:not(.hero):not(.hero-scroll-track) .quote-form",
+      ".site-footer .footer-cta",
+      ".site-footer .footer-col"
+    ].join(", ")
   );
 
   if (revealTargets.length > 0 && "IntersectionObserver" in window) {
+    // Stagger sibling items within the same parent so content appears slowly one by one
+    const parentCounts = new WeakMap();
+    revealTargets.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = parentCounts.get(parent) || 0;
+      parentCounts.set(parent, idx + 1);
+      const delay = Math.min(idx, 4) * 150;
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+      el.classList.add("reveal-on-scroll");
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -472,13 +498,10 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.14, rootMargin: "0px 0px -50px 0px" }
     );
 
-    revealTargets.forEach((el) => {
-      el.classList.add("reveal-on-scroll");
-      observer.observe(el);
-    });
+    revealTargets.forEach((el) => observer.observe(el));
   }
   // ------------------------------------------------------------------------
   // 10. Imagery Crossfade Loop (Detail -> Top View -> Collection)

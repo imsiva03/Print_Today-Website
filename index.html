@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=13">
+  <link rel="stylesheet" href="assets/css/styles.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -292,27 +292,159 @@
       </div>
     </section>
 
-    <!-- Section 5: About Print Today with real workshop -->
-    <section class="section section--board" id="about-workshop">
-      <div class="container split-grid">
-        <div>
-          <span class="eyebrow">About Print Today</span>
+    <!-- Section 5: About Print Today with full-section moving workshop background -->
+    <section class="section workshop-merged-section" id="about-workshop">
+      <!-- Full-bleed moving background animation -->
+      <div class="workshop-bg-stage" aria-hidden="true">
+        <div class="motion-grid-bg"></div>
+        <div class="motion-sheets-track">
+          <div class="motion-sheet motion-sheet--kraft">
+            <div class="motion-sheet-head"><span>3-Ply E-Flute</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="14,22 48,10 82,22 48,34" fill="rgba(36,23,14,0.08)"/>
+              <polygon points="14,22 48,34 48,54 14,42"/>
+              <polygon points="82,22 48,34 48,54 82,42" fill="rgba(36,23,14,0.14)"/>
+              <line x1="26" y1="18" x2="60" y2="30" stroke-dasharray="3 2"/>
+            </svg>
+            <span class="motion-sheet-sub">Mailer Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--ivory">
+            <div class="motion-sheet-head"><span>350 GSM SBS</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="28" y="14" width="26" height="40" fill="rgba(58,38,24,0.05)"/>
+              <polygon points="54,14 68,8 68,48 54,54" fill="rgba(58,38,24,0.12)"/>
+              <polygon points="28,14 42,8 68,8 54,14"/>
+              <path d="M35 14 Q41 19 47 14"/>
+            </svg>
+            <span class="motion-sheet-sub">Folding Carton Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--umber">
+            <div class="motion-sheet-head"><span>1400 GSM Rigid</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="16,22 48,11 80,22 48,33" fill="rgba(201,160,122,0.18)"/>
+              <polygon points="16,22 48,33 48,41 16,30" fill="rgba(201,160,122,0.1)"/>
+              <polygon points="80,22 48,33 48,41 80,30" fill="rgba(201,160,122,0.22)"/>
+              <polyline points="19,32 19,43 48,54 77,43 77,32"/>
+              <line x1="48" y1="41" x2="48" y2="54"/>
+            </svg>
+            <span class="motion-sheet-sub">Rigid Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--kraft">
+            <div class="motion-sheet-head"><span>3-Ply E-Flute</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="14,22 48,10 82,22 48,34" fill="rgba(36,23,14,0.08)"/>
+              <polygon points="14,22 48,34 48,54 14,42"/>
+              <polygon points="82,22 48,34 48,54 82,42" fill="rgba(36,23,14,0.14)"/>
+              <line x1="26" y1="18" x2="60" y2="30" stroke-dasharray="3 2"/>
+            </svg>
+            <span class="motion-sheet-sub">Mailer Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--ivory">
+            <div class="motion-sheet-head"><span>350 GSM SBS</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="28" y="14" width="26" height="40" fill="rgba(58,38,24,0.05)"/>
+              <polygon points="54,14 68,8 68,48 54,54" fill="rgba(58,38,24,0.12)"/>
+              <polygon points="28,14 42,8 68,8 54,14"/>
+              <path d="M35 14 Q41 19 47 14"/>
+            </svg>
+            <span class="motion-sheet-sub">Folding Carton Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--umber">
+            <div class="motion-sheet-head"><span>1400 GSM Rigid</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="16,22 48,11 80,22 48,33" fill="rgba(201,160,122,0.18)"/>
+              <polygon points="16,22 48,33 48,41 16,30" fill="rgba(201,160,122,0.1)"/>
+              <polygon points="80,22 48,33 48,41 80,30" fill="rgba(201,160,122,0.22)"/>
+              <polyline points="19,32 19,43 48,54 77,43 77,32"/>
+              <line x1="48" y1="41" x2="48" y2="54"/>
+            </svg>
+            <span class="motion-sheet-sub">Rigid Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--kraft">
+            <div class="motion-sheet-head"><span>3-Ply E-Flute</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="14,22 48,10 82,22 48,34" fill="rgba(36,23,14,0.08)"/>
+              <polygon points="14,22 48,34 48,54 14,42"/>
+              <polygon points="82,22 48,34 48,54 82,42" fill="rgba(36,23,14,0.14)"/>
+              <line x1="26" y1="18" x2="60" y2="30" stroke-dasharray="3 2"/>
+            </svg>
+            <span class="motion-sheet-sub">Mailer Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--ivory">
+            <div class="motion-sheet-head"><span>350 GSM SBS</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="28" y="14" width="26" height="40" fill="rgba(58,38,24,0.05)"/>
+              <polygon points="54,14 68,8 68,48 54,54" fill="rgba(58,38,24,0.12)"/>
+              <polygon points="28,14 42,8 68,8 54,14"/>
+              <path d="M35 14 Q41 19 47 14"/>
+            </svg>
+            <span class="motion-sheet-sub">Folding Carton Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--umber">
+            <div class="motion-sheet-head"><span>1400 GSM Rigid</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="16,22 48,11 80,22 48,33" fill="rgba(201,160,122,0.18)"/>
+              <polygon points="16,22 48,33 48,41 16,30" fill="rgba(201,160,122,0.1)"/>
+              <polygon points="80,22 48,33 48,41 80,30" fill="rgba(201,160,122,0.22)"/>
+              <polyline points="19,32 19,43 48,54 77,43 77,32"/>
+              <line x1="48" y1="41" x2="48" y2="54"/>
+            </svg>
+            <span class="motion-sheet-sub">Rigid Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--kraft">
+            <div class="motion-sheet-head"><span>3-Ply E-Flute</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="14,22 48,10 82,22 48,34" fill="rgba(36,23,14,0.08)"/>
+              <polygon points="14,22 48,34 48,54 14,42"/>
+              <polygon points="82,22 48,34 48,54 82,42" fill="rgba(36,23,14,0.14)"/>
+              <line x1="26" y1="18" x2="60" y2="30" stroke-dasharray="3 2"/>
+            </svg>
+            <span class="motion-sheet-sub">Mailer Box Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--ivory">
+            <div class="motion-sheet-head"><span>350 GSM SBS</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="28" y="14" width="26" height="40" fill="rgba(58,38,24,0.05)"/>
+              <polygon points="54,14 68,8 68,48 54,54" fill="rgba(58,38,24,0.12)"/>
+              <polygon points="28,14 42,8 68,8 54,14"/>
+              <path d="M35 14 Q41 19 47 14"/>
+            </svg>
+            <span class="motion-sheet-sub">Folding Carton Sample</span>
+          </div>
+          <div class="motion-sheet motion-sheet--umber">
+            <div class="motion-sheet-head"><span>1400 GSM Rigid</span><span class="motion-reg">+</span></div>
+            <svg class="motion-box-sample" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="16,22 48,11 80,22 48,33" fill="rgba(201,160,122,0.18)"/>
+              <polygon points="16,22 48,33 48,41 16,30" fill="rgba(201,160,122,0.1)"/>
+              <polygon points="80,22 48,33 48,41 80,30" fill="rgba(201,160,122,0.22)"/>
+              <polyline points="19,32 19,43 48,54 77,43 77,32"/>
+              <line x1="48" y1="41" x2="48" y2="54"/>
+            </svg>
+            <span class="motion-sheet-sub">Rigid Box Sample</span>
+          </div>
+        </div>
+        <div class="motion-calibration-bar">
+          <span style="background:#c9a07a;"></span>
+          <span style="background:#f7f3ed;"></span>
+          <span style="background:#a8794f;"></span>
+          <span style="background:#3a2618;"></span>
+        </div>
+        <div class="workshop-products-tag">
+          <span>Our Packaging Formats</span>
+        </div>
+      </div>
+
+      <div class="workshop-bg-scrim" aria-hidden="true"></div>
+
+      <div class="container workshop-foreground">
+        <div class="workshop-text-panel">
+          <span class="eyebrow" style="color:var(--accent-brass-light);">About Print Today</span>
           <h2 class="section-title">A real Chennai workshop, not a faceless broker.</h2>
-          <p class="section-lead" style="margin-block: 1.25rem 1.5rem;">
+          <p class="section-lead" style="margin-block: 1.25rem 1.75rem;">
             Every dieline, colour proof, and die-cut sheet passes through our own Guindy press floor. We pair structural CAD engineering with hands-on print supervision so your box folds cleanly and closes with precision.
           </p>
-          <a class="btn btn--outline" href="about.html">Read Our Story &#8599;</a>
+          <a class="btn btn--brass" href="about.html">Read Our Story &#8599;</a>
         </div>
-
-        <figure class="media-frame">
-          <img
-            src="assets/images/workshop-press.jpg"
-            alt="Print Today Chennai workshop with precision die-cutting press, stacked printed cartons, and Pantone inspection table"
-            width="1280"
-            height="800"
-            loading="lazy"
-          >
-        </figure>
       </div>
     </section>
 
@@ -737,6 +869,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=21" defer></script>
 </body>
 </html>
